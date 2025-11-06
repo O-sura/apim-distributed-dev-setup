@@ -65,9 +65,23 @@ To update any configuration files in the `conf/repository` directory of the pack
 
 ### Troubleshooting
 
-- Logs for each APIM component can be found in the `logs/` directory. 
+- Logs for each APIM component can be found in the `logs/` directory or else follow the ```Logging``` section to find the usage of logs.sh. 
 - To terminate all WSO2 Java services, use the following command:
     ```bash
     ps -ef | grep 'wso2' | grep -v grep | awk '{print $2}' | xargs -r kill -9
     ```
 - If you encounter a database issue, retry the operation. 
+
+### Logging
+
+The `logs.sh` script allows viewing logs for different services.
+
+-  Usage
+
+```bash
+sh logs.sh <service> [--follow]
+````
+
+> * `<service>` — Name of the service (e.g., `acp`, `gateway`, `control-plane`)
+> * `--follow` — Continuously stream new logs after printing existing ones
+
